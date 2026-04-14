@@ -1,7 +1,6 @@
 node_modules/
 backend/node_modules/
 frontend/node_modules/
-backend/data/connection-store.json
 backend/logs/system.log
 backend/logs/*.log
 backend/data/connection-store.json

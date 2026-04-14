@@ -10,8 +10,8 @@ function destinationForChannel(channel, client) {
 function buildNotificationMessage(client, slot, waveName) {
   return `Wave ${waveName}: Hi ${client.clientName}, an open ${
     slot.serviceType
-  } slot is available on ${new Date(slot.startTime).toLocaleString()} - ${
-    slot.endTime ? new Date(slot.endTime).toLocaleTimeString() : "TBD"
+  } slot is available on ${new Date(slot.start).toLocaleString()} - ${
+    slot.end ? new Date(slot.end).toLocaleTimeString() : "TBD"
   }.`;
 }
 

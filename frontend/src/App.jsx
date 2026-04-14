@@ -3,8 +3,8 @@ import "./App.css";
 import {
   connectProvider,
   disconnectProvider,
-  fetchConnectionStatus,
   fetchLogs,
+  fetchConnectionStatus,
   runAutomation,
 } from "./api";
 
@@ -170,7 +170,7 @@ function ResultsPanel({ result }) {
             {outcome.slot.id} - {outcome.slot.serviceType}
           </h4>
           <p className="muted">
-            {formatDate(outcome.slot.startTime)} to {formatDate(outcome.slot.endTime)}
+            {formatDate(outcome.slot.start)} to {formatDate(outcome.slot.end)}
           </p>
           <p>
             First Wave Targets:{" "}
@@ -228,7 +228,10 @@ function App() {
   const busyLabel = useMemo(() => (busy ? "Working..." : ""), [busy]);
 
   async function refreshStatusAndLogs() {
-    const [statusResponse, logResponse] = await Promise.all([fetchConnectionStatus(), fetchLogs(150)]);
+    const [statusResponse, logResponse] = await Promise.all([
+      fetchConnectionStatus(),
+      fetchLogs(150),
+    ]);
     setConnectionStatus(statusResponse);
     setLogs(logResponse.logs || []);
   }

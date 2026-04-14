@@ -1,30 +1,20 @@
-.app-shell {
-  max-width: 1080px;
+.container {
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 1.25rem;
+  padding: 1.5rem;
   font-family: Arial, sans-serif;
-  color: #101828;
+  color: #0f172a;
 }
 
-h1 {
-  margin-bottom: 0.25rem;
+header {
+  margin-bottom: 1rem;
 }
 
-.subtitle {
+h1,
+h2,
+h3,
+h4 {
   margin-top: 0;
-  color: #475467;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 980px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 .card {
@@ -32,22 +22,27 @@ h1 {
   border-radius: 10px;
   padding: 1rem;
   background: #ffffff;
+  margin-bottom: 1rem;
 }
 
-.card h2 {
-  margin-top: 0;
-  font-size: 1.1rem;
+.muted {
+  color: #475467;
 }
 
-.form-grid {
+.small {
+  font-size: 0.88rem;
+}
+
+.grid {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
 label {
   display: grid;
+  gap: 0.3rem;
   font-size: 0.9rem;
-  gap: 0.25rem;
   color: #344054;
 }
 
@@ -56,12 +51,6 @@ select {
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   padding: 0.55rem 0.65rem;
-}
-
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
 button {
@@ -78,53 +67,58 @@ button.secondary {
 }
 
 button:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-.status-pill {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
 }
 
-.status-connected {
-  background: #dcfae6;
+.status {
+  margin-top: 0.75rem;
+}
+
+.ok {
   color: #067647;
 }
 
-.status-disconnected {
-  background: #fee4e2;
+.warn {
   color: #b42318;
 }
 
 .error {
   color: #b42318;
-  margin-top: 0.45rem;
 }
 
-.success {
-  color: #067647;
-  margin-top: 0.45rem;
+.stats {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
-.mono {
-  font-family: "Courier New", monospace;
+.slot {
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.list {
-  margin: 0.3rem 0 0;
-  padding-left: 1rem;
-}
-
-.scroll {
-  max-height: 330px;
+.logs {
+  max-height: 320px;
   overflow-y: auto;
 }
 
-.log-entry {
-  padding: 0.45rem 0;
+pre {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
   border-bottom: 1px solid #eaecf0;
-  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
 }

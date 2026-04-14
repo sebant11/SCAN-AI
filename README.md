@@ -24,7 +24,9 @@ The codebase is intentionally modular so providers can be swapped (Square, Strip
 
 1. Install dependencies:
    ```bash
-   npm run install:all
+   npm install
+   npm --prefix backend install
+   npm --prefix frontend install
    ```
 
 2. Configure backend environment:

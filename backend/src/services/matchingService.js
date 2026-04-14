@@ -7,8 +7,8 @@ function dayPart(isoString) {
 }
 
 export function rankClientsForSlot(slot, clients, historicalBookings) {
-  const slotHour = hourPart(slot.startTime);
-  const slotDay = dayPart(slot.startTime);
+  const slotHour = hourPart(slot.start);
+  const slotDay = dayPart(slot.start);
 
   const scoreByClient = new Map();
 

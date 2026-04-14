@@ -21,22 +21,24 @@ async function request(path, options = {}) {
   return payload;
 }
 
-export function getConnectionStatus() {
+export function fetchConnectionStatus() {
   return request("/api/connection/status");
 }
 
-export function connectApi({ providerName, apiKey, baseUrl }) {
+export function connectProvider({ providerName, apiKey, baseUrl }) {
   return request("/api/connection/connect", {
     method: "POST",
     body: JSON.stringify({ providerName, apiKey, baseUrl }),
   });
 }
 
-export function runAutomation({
-  providerName,
-  firstWaveCount,
-  secondWaveDelayMinutes,
-}) {
+export function disconnectProvider(providerName) {
+  return request(`/api/connection/${encodeURIComponent(providerName)}`, {
+    method: "DELETE",
+  });
+}
+
+export function runAutomation({ providerName, firstWaveCount, secondWaveDelayMinutes }) {
   return request("/api/automation/run", {
     method: "POST",
     body: JSON.stringify({ providerName, firstWaveCount, secondWaveDelayMinutes }),
