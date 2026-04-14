@@ -1,0 +1,130 @@
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  font-family: Arial, sans-serif;
+  color: #101828;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #475467;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+label {
+  display: grid;
+  font-size: 0.9rem;
+  gap: 0.25rem;
+  color: #344054;
+}
+
+input,
+select {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  background: #155eef;
+  color: #ffffff;
+}
+
+button.secondary {
+  background: #475467;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.status-connected {
+  background: #dcfae6;
+  color: #067647;
+}
+
+.status-disconnected {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.error {
+  color: #b42318;
+  margin-top: 0.45rem;
+}
+
+.success {
+  color: #067647;
+  margin-top: 0.45rem;
+}
+
+.mono {
+  font-family: "Courier New", monospace;
+}
+
+.list {
+  margin: 0.3rem 0 0;
+  padding-left: 1rem;
+}
+
+.scroll {
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #eaecf0;
+  font-size: 0.9rem;
+}
