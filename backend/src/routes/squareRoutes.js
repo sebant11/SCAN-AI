@@ -52,6 +52,12 @@ function parseStatePayload(state) {
   }
 }
 
+function redactToken(value) {
+  if (!value || typeof value !== "string") return null;
+  if (value.length <= 8) return "[REDACTED]";
+  return `${value.slice(0, 4)}...${value.slice(-4)}`;
+}
+
 function getSafeRedirectUrl(returnTo) {
   const configuredUrl = config.square.successRedirectUrl;
   if (!returnTo) return configuredUrl;
@@ -154,6 +160,12 @@ router.get("/callback", async (req, res, next) => {
     }
 
     const token = await exchangeAuthorizationCode(code);
+    await logger.connection("Square OAuth access token received", {
+      accessToken: redactToken(token.access_token),
+      tokenType: token.token_type || null,
+      expiresAt: token.expires_at || null,
+    });
+
     await saveProviderConnection({
       providerName: "square",
       apiKey: token.access_token,
