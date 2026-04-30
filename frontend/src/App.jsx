@@ -74,6 +74,15 @@ function ConnectionPanel({
         <button onClick={onConnect} disabled={isBusy || !apiKey.trim()}>
           Connect API
         </button>
+        <button
+          className="secondary"
+          onClick={() => {
+            window.location.href = "/api/square/connect";
+          }}
+          disabled={isBusy}
+        >
+          Connect Square
+        </button>
         <button className="secondary" onClick={onDisconnect} disabled={isBusy || !isConnected}>
           Disconnect
         </button>
