@@ -5,6 +5,7 @@ import { config } from "./config.js";
 import { logger, readLogs } from "./logger.js";
 import automationRoutes from "./routes/automationRoutes.js";
 import connectionRoutes from "./routes/connectionRoutes.js";
+import squareRoutes from "./routes/squareRoutes.js";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.get("/api/logs", async (req, res) => {
 
 app.use("/api/connection", connectionRoutes);
 app.use("/api/automation", automationRoutes);
+app.use("/api/square", squareRoutes);
 
 app.use((err, _req, res, _next) => {
   void logger.error("Unhandled server error", { message: err.message, stack: err.stack });

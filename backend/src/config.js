@@ -16,6 +16,18 @@ export const config = {
   defaultSecondWaveDelayMinutes: Number(process.env.SECOND_WAVE_DELAY_MINUTES || 30),
   defaultFirstWaveTargetCount: Number(process.env.FIRST_WAVE_TARGET_COUNT || 3),
   defaultNotificationChannels: ["sms", "email", "in-app"],
+  square: {
+    environment: process.env.SQUARE_ENVIRONMENT || "sandbox",
+    applicationId: process.env.SQUARE_APPLICATION_ID || "",
+    applicationSecret: process.env.SQUARE_APPLICATION_SECRET || "",
+    redirectUri:
+      process.env.SQUARE_REDIRECT_URI ||
+      `${process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 4000}`}/api/square/callback`,
+    successRedirectUrl: process.env.SQUARE_SUCCESS_REDIRECT_URL || "",
+    scopes: (process.env.SQUARE_SCOPES || "APPOINTMENTS_READ CUSTOMERS_READ MERCHANT_PROFILE_READ")
+      .split(/\s+/)
+      .filter(Boolean),
+  },
   dataDir,
   logDir,
   connectionStorePath: path.resolve(dataDir, "connection-store.json"),

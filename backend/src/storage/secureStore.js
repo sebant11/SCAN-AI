@@ -59,11 +59,19 @@ async function writeStore(store) {
   await fs.writeFile(STORE_PATH, JSON.stringify(store, null, 2), "utf8");
 }
 
-export async function saveProviderConnection({ providerName, apiKey, baseUrl = "" }) {
+export async function saveProviderConnection({
+  providerName,
+  apiKey,
+  baseUrl = "",
+  metadata = {},
+  refreshToken = "",
+}) {
   const store = await readStore();
   store.providers[providerName] = {
     encryptedApiKey: encrypt(apiKey),
+    encryptedRefreshToken: refreshToken ? encrypt(refreshToken) : undefined,
     baseUrl,
+    metadata,
     connectedAt: new Date().toISOString(),
   };
   await writeStore(store);
@@ -77,6 +85,10 @@ export async function getProviderConnection(providerName) {
     providerName,
     baseUrl: connection.baseUrl || "",
     connectedAt: connection.connectedAt,
+    metadata: connection.metadata || {},
+    refreshToken: connection.encryptedRefreshToken
+      ? decrypt(connection.encryptedRefreshToken)
+      : undefined,
     apiKey: decrypt(connection.encryptedApiKey),
   };
 }

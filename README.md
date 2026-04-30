@@ -47,9 +47,22 @@ The codebase is intentionally modular so providers can be swapped (Square, Strip
 - `GET /api/connection/status`
 - `POST /api/connection/connect`
 - `DELETE /api/connection/:providerName`
+- `GET /api/square/connect`
+- `GET /api/square/callback`
 - `POST /api/automation/run`
 - `GET /api/automation/logs`
 - `GET /api/logs`
+
+## Square OAuth Setup
+Set these backend environment variables to enable Square OAuth:
+- `SQUARE_ENVIRONMENT` - `sandbox` or `production`
+- `SQUARE_APPLICATION_ID` - Square app ID
+- `SQUARE_APPLICATION_SECRET` - Square app secret
+- `SQUARE_REDIRECT_URI` - callback URL registered in Square, defaults to `${APP_BASE_URL}/api/square/callback`
+- `SQUARE_SCOPES` - space-delimited Square scopes, defaults to appointment/customer/merchant read scopes
+- `SQUARE_SUCCESS_REDIRECT_URL` - optional post-connect redirect target
+
+Visit `/api/square/connect` to start authorization. Square redirects back to `/api/square/callback`, where the backend exchanges the code and stores the Square access token encrypted as the `square` provider connection.
 
 ## How the Core Logic Works
 1. **Connection**
